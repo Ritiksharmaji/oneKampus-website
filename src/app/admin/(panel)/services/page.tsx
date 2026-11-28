@@ -22,7 +22,7 @@ export default async function AdminServicesPage({ searchParams }: PageProps<"/ad
         columns={["Name", "Icon", "Order", "Status"]}
         rows={services.map((s) => ({
           href: `/admin/services/${s.id}`,
-          cells: [s.name, <Icon key="i" name={s.icon} className="size-5 text-coral-500" />, s.order, <Published key="p" value={s.published} />],
+          cells: [s.name, <Icon key="i" name={s.icon} className="size-5 text-brand-500" />, s.order, <Published key="p" value={s.published} />],
         }))}
       />
     </>

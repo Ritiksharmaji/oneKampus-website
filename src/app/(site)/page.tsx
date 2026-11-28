@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Boxes, ClipboardList, Laptop, PackageCheck, Quote, Sparkles, Wrench } from "lucide-react";
+import { ArrowRight, Boxes, CheckCircle2, ClipboardList, Laptop, PackageCheck, Quote, Sparkles, Wrench, Zap } from "lucide-react";
 import {
   getCategories, getFeaturedProducts, getServices, getSettings, getSolutions, getTestimonials,
   type StoreProduct,
@@ -18,6 +18,9 @@ export default async function HomePage() {
   const [settings, solutions, categories, featured, services, testimonials] = await Promise.all([
     getSettings(), getSolutions(), getCategories(), getFeaturedProducts(), getServices(), getTestimonials(),
   ]);
+  // The last sentence of the headline (e.g. "One partner.") is highlighted.
+  const m = /^(.*[.!?])\s+(\S[^.!?]*[.!?]?)$/.exec(settings.heroTitle.trim());
+  const [heroLead, heroTail] = m ? [m[1], m[2]] : [settings.heroTitle, ""];
 
   return (
     <>
@@ -35,37 +38,45 @@ export default async function HomePage() {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] bg-gradient-to-b from-coral-50 via-paper-50 to-paper-50" />
-        <div className="drift pointer-events-none absolute -right-32 top-10 size-[28rem] rounded-full bg-coral-200/40 blur-3xl" />
-        <div className="container-x relative grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr]">
+      <section className="bg-midnight relative overflow-hidden text-white">
+        <div className="bg-grid pointer-events-none absolute inset-0" />
+        <div className="drift pointer-events-none absolute -right-32 top-24 size-[30rem] rounded-full bg-brand-500/25 blur-3xl" />
+        <div className="container-x relative grid items-center gap-14 pb-40 pt-32 sm:pt-40 lg:grid-cols-[1.1fr_1fr] lg:pb-48">
           <div>
             <p {...enter(0)}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-coral-200 bg-paper-0 px-3 py-1 text-xs font-semibold text-coral-700">
-                <Sparkles className="size-3.5" /> Software · Supplies · Services
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-brand-100 backdrop-blur">
+                <Sparkles className="size-3.5 text-sun-300" /> Software · Supplies · Services
               </span>
             </p>
-            <h1 {...enter(1)} className="enter mt-6 text-4xl font-bold leading-[1.08] sm:text-6xl">{settings.heroTitle}</h1>
-            <p {...enter(2)} className="enter mt-6 max-w-xl text-lg text-ink-600 sm:text-xl">{settings.heroSubtitle}</p>
+            <h1 {...enter(1)} className="enter mt-6 text-[2.6rem] font-bold leading-[1.05] !text-white sm:text-6xl xl:text-7xl">
+              {heroLead}
+              {heroTail && <> <span className="text-gradient">{heroTail}</span></>}
+            </h1>
+            <p {...enter(2)} className="enter mt-6 max-w-xl text-lg text-ink-300 sm:text-xl">{settings.heroSubtitle}</p>
             <div {...enter(3)} className="enter mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/book-demo" size="lg">Book a free demo</ButtonLink>
-              <ButtonLink href="/store" size="lg" variant="outline">
+              <ButtonLink href="/book-demo" size="lg" variant="sun">Book a free demo</ButtonLink>
+              <ButtonLink href="/store" size="lg" variant="glass">
                 Get a supplies quote <ArrowRight className="size-4" />
               </ButtonLink>
             </div>
+            <ul {...enter(4)} className="enter mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-300">
+              {["One login for every product", "Printed with your logo", "Delivered to your campus"].map((t) => (
+                <li key={t} className="flex items-center gap-2"><CheckCircle2 className="size-4 text-sun-300" /> {t}</li>
+              ))}
+            </ul>
           </div>
 
           <HeroCollage solutions={solutions} products={featured} />
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="container-x">
-        <dl {...reveal()} className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-ink-100 bg-ink-100 lg:grid-cols-4">
+      {/* Stats — overlapping the hero */}
+      <section className="container-x relative z-10 -mt-24">
+        <dl {...reveal()} className="grid grid-cols-2 gap-px overflow-hidden rounded-[1.5rem] bg-ink-100 shadow-2xl shadow-ink-950/15 ring-1 ring-ink-100 lg:grid-cols-4">
           {settings.stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse justify-end bg-paper-0 px-6 py-7">
+            <div key={s.label} className="flex flex-col-reverse justify-end bg-paper-0 px-6 py-8">
               <dt className="mt-1.5 text-sm text-ink-600">{s.label}</dt>
-              <dd className="font-display text-2xl font-bold whitespace-nowrap text-ink-950 xl:text-3xl">{s.value}</dd>
+              <dd className="text-gradient-dark font-display text-3xl font-bold whitespace-nowrap xl:text-4xl">{s.value}</dd>
             </div>
           ))}
         </dl>
@@ -79,20 +90,21 @@ export default async function HomePage() {
           title="One partner for your whole campus"
           intro="Most institutes juggle a software vendor, a printer, a uniform supplier and a stationery shop. With oneKampus it's one call."
         />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
           {[
-            { icon: Laptop, title: "Software", text: "Run the institute, teach online, conduct exams and hire staff — one login, web and mobile.", href: "/solutions", cta: "See the software" },
-            { icon: Boxes, title: "Kampus Store", text: "Notebooks, uniforms, stationery, ID cards and diaries — printed with your name and logo.", href: "/store", cta: "Browse the store" },
-            { icon: Wrench, title: "Services", text: "Setup, data migration, training, printing and smart-classroom infrastructure.", href: "/services", cta: "See services" },
+            { icon: Laptop, title: "Software", text: "Run the institute, teach online, conduct exams and hire staff — one login, web and mobile.", href: "/solutions", cta: "See the software", tile: "from-brand-500 to-brand-700 shadow-brand-600/30", bar: "from-brand-500 to-brand-300" },
+            { icon: Boxes, title: "Kampus Store", text: "Notebooks, uniforms, stationery, ID cards and diaries — printed with your name and logo.", href: "/store", cta: "Browse the store", tile: "from-sun-300 to-sun-500 shadow-sun-500/30", bar: "from-sun-400 to-sun-200" },
+            { icon: Wrench, title: "Services", text: "Setup, data migration, training, printing and smart-classroom infrastructure.", href: "/services", cta: "See services", tile: "from-mint-500 to-mint-700 shadow-mint-500/30", bar: "from-mint-500 to-mint-100" },
           ].map((p, i) => (
             <div key={p.title} {...reveal(i)}>
-              <Link href={p.href} className="card group flex h-full flex-col p-7 transition duration-300 hover:-translate-y-1 hover:border-coral-200 hover:shadow-xl hover:shadow-ink-950/5">
-                <span className="grid size-12 place-items-center rounded-2xl bg-coral-50 text-coral-600 transition duration-300 group-hover:bg-coral-500 group-hover:text-white">
-                  <p.icon className="size-6" />
+              <Link href={p.href} className="card group relative flex h-full flex-col overflow-hidden p-8 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-ink-950/10">
+                <span className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${p.bar}`} />
+                <span className={`grid size-14 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-lg transition duration-300 group-hover:scale-110 group-hover:-rotate-3 ${p.tile}`}>
+                  <p.icon className="size-7" />
                 </span>
-                <h3 className="mt-5 text-xl font-semibold">{p.title}</h3>
-                <p className="mt-2 text-ink-600">{p.text}</p>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-coral-600">
+                <h3 className="mt-6 text-2xl font-bold">{p.title}</h3>
+                <p className="mt-2.5 text-ink-600">{p.text}</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-brand-600">
                   {p.cta} <ArrowRight className="size-4 transition group-hover:translate-x-1" />
                 </span>
               </Link>
@@ -118,7 +130,7 @@ export default async function HomePage() {
       </section>
 
       {/* Store */}
-      <section className="mt-28 bg-paper-100 py-20">
+      <section className="mt-28 bg-gradient-to-b from-paper-100 to-paper-50 py-24">
         <div className="container-x">
           <HeadingRow href="/store" label="Open the store" dark>
             <SectionHeading
@@ -132,9 +144,9 @@ export default async function HomePage() {
               <div key={c.id} {...reveal(i)} className="shrink-0">
                 <Link
                   href={`/store/category/${c.slug}`}
-                  className="card group flex h-full min-w-40 flex-col items-start gap-3 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-coral-200 hover:shadow-lg hover:shadow-ink-950/5"
+                  className="card group flex h-full min-w-40 flex-col items-start gap-3 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lg hover:shadow-ink-950/5"
                 >
-                  <span className="grid size-10 place-items-center rounded-xl bg-coral-50 text-coral-600 transition group-hover:bg-coral-500 group-hover:text-white">
+                  <span className="grid size-10 place-items-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-500 group-hover:text-white">
                     <Icon name={c.icon} className="size-5" />
                   </span>
                   <span className="text-sm font-semibold leading-tight text-ink-900">{c.name}</span>
@@ -152,29 +164,35 @@ export default async function HomePage() {
       </section>
 
       {/* How it works */}
-      <section className="container-x mt-28">
-        <SectionHeading center eyebrow="How it works" title="From first call to a running campus" />
-        <ol className="relative mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { icon: ClipboardList, title: "Tell us what you need", text: "Book a demo for software or send a quote basket for supplies." },
-            { icon: Laptop, title: "See it working", text: "We show the software with your use case and share samples of printed items." },
-            { icon: Wrench, title: "We set everything up", text: "Accounts, data import and branding — and production of your supplies." },
-            { icon: PackageCheck, title: "Go live & get support", text: "Training for your staff, delivery to your campus and ongoing support." },
-          ].map((step, i) => (
-            <li key={step.title} {...reveal(i)}>
-              <div className="card flex h-full flex-col p-6">
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-4xl font-bold text-coral-200">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="grid size-10 place-items-center rounded-xl bg-coral-50 text-coral-600">
-                    <step.icon className="size-5" />
-                  </span>
+      <section className="bg-midnight relative mt-28 overflow-hidden py-24 text-white">
+        <div className="bg-grid pointer-events-none absolute inset-0" />
+        <div className="container-x relative">
+          <div {...reveal()} className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow !text-sun-300">How it works</p>
+            <h2 className="mt-3 text-3xl font-bold !text-white sm:text-[2.6rem] sm:leading-[1.12]">From first call to a running campus</h2>
+          </div>
+          <ol className="relative mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: ClipboardList, title: "Tell us what you need", text: "Book a demo for software or send a quote basket for supplies." },
+              { icon: Laptop, title: "See it working", text: "We show the software with your use case and share samples of printed items." },
+              { icon: Wrench, title: "We set everything up", text: "Accounts, data import and branding — and production of your supplies." },
+              { icon: PackageCheck, title: "Go live & get support", text: "Training for your staff, delivery to your campus and ongoing support." },
+            ].map((step, i) => (
+              <li key={step.title} {...reveal(i)} className="relative">
+                <div className="flex h-full flex-col rounded-[var(--radius-card)] border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-brand-400/50 hover:bg-white/[0.07]">
+                  <div className="flex items-center justify-between">
+                    <span className="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 shadow-lg shadow-brand-900/50">
+                      <step.icon className="size-6" />
+                    </span>
+                    <span className="font-display text-5xl font-bold text-white/10">{String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                  <h3 className="mt-5 text-lg font-semibold !text-white">{step.title}</h3>
+                  <p className="mt-2 text-sm text-ink-300">{step.text}</p>
                 </div>
-                <h3 className="mt-4 text-lg font-semibold">{step.title}</h3>
-                <p className="mt-2 text-sm text-ink-600">{step.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {/* Services: 3 on the first row, 2 wider on the second */}
@@ -185,8 +203,8 @@ export default async function HomePage() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {services.map((s, i) => (
             <div key={s.id} {...reveal(i)} className={i < 3 ? "lg:col-span-2" : "lg:col-span-3"}>
-              <Link href={`/services#${s.slug}`} className="card group flex h-full gap-4 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-coral-200 hover:shadow-lg hover:shadow-ink-950/5">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-coral-50 text-coral-600 transition group-hover:bg-coral-500 group-hover:text-white">
+              <Link href={`/services#${s.slug}`} className="card group flex h-full gap-4 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lg hover:shadow-ink-950/5">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-500 group-hover:text-white">
                   <Icon name={s.icon} className="size-5" />
                 </span>
                 <span>
@@ -206,7 +224,7 @@ export default async function HomePage() {
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {testimonials.map((t, i) => (
               <figure key={t.id} {...reveal(i)} className="card p-6">
-                <Quote className="size-6 text-coral-400" />
+                <Quote className="size-7 text-sun-400" />
                 <blockquote className="mt-4 text-ink-800">{t.quote}</blockquote>
                 <figcaption className="mt-5 text-sm">
                   <strong className="text-ink-950">{t.name}</strong>
@@ -244,8 +262,15 @@ function HeroCollage({
   const photos = products.filter((p) => p.image).slice(0, 3);
   return (
     <div className="relative mx-auto w-full max-w-lg">
-      <div {...enter(2)} className="enter">
-        <div className="float card p-6 shadow-2xl shadow-ink-950/10" style={{ "--rot": "1deg" } as React.CSSProperties}>
+      <div className="pointer-events-none absolute -inset-10 rounded-full bg-brand-500/20 blur-3xl" />
+      <div {...enter(6)} className="enter absolute -left-8 bottom-8 z-10 hidden sm:block">
+        <div className="float flex items-center gap-2.5 rounded-2xl bg-sun-400 px-4 py-3 text-ink-950 shadow-xl shadow-sun-500/30" style={{ "--rot": "-3deg", "--d": "0.6s" } as React.CSSProperties}>
+          <Zap className="size-5" />
+          <span className="text-sm font-bold leading-tight">Quote in 1<br />working day</span>
+        </div>
+      </div>
+      <div {...enter(2)} className="enter relative">
+        <div className="float card p-6 shadow-2xl shadow-black/40" style={{ "--rot": "1deg" } as React.CSSProperties}>
           <p className="eyebrow">Software</p>
           <div className="mt-4 grid grid-cols-3 gap-2">
             {solutions.slice(0, 6).map((s) => (
@@ -260,10 +285,10 @@ function HeroCollage({
         </div>
       </div>
       <div {...enter(4)} className="enter relative -mt-6 ml-8 sm:ml-16">
-        <div className="float card p-5 shadow-2xl shadow-ink-950/10" style={{ "--rot": "-1deg", "--d": "1.2s" } as React.CSSProperties}>
+        <div className="float card p-5 shadow-2xl shadow-black/40" style={{ "--rot": "-1deg", "--d": "1.2s" } as React.CSSProperties}>
           <div className="flex items-center justify-between">
             <p className="eyebrow">Kampus Store</p>
-            <Link href="/store" className="text-xs font-semibold text-coral-600 hover:underline">Shop all →</Link>
+            <Link href="/store" className="text-xs font-semibold text-brand-600 hover:underline">Shop all →</Link>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-2.5">
             {photos.map((p) => (

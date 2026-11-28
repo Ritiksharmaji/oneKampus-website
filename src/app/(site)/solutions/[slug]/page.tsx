@@ -58,21 +58,22 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         />
       )}
 
-      <section className="border-b border-ink-100 bg-gradient-to-b from-coral-50/70 to-paper-50">
-        <div className="container-x grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+      <section className="bg-midnight relative overflow-hidden">
+        <div className="bg-grid pointer-events-none absolute inset-0" />
+        <div className="container-x relative grid gap-10 pb-16 pt-32 sm:pb-24 sm:pt-40 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <div>
             <div className="enter"><SolutionIcon icon={solution.icon} size={64} /></div>
-            <h1 className="enter mt-6 text-4xl font-semibold sm:text-5xl" style={{ "--d": "80ms" } as React.CSSProperties}>{solution.name}</h1>
-            <p className="enter mt-3 text-xl text-ink-700" style={{ "--d": "140ms" } as React.CSSProperties}>{solution.tagline}</p>
-            <p className="enter mt-5 max-w-2xl text-lg text-ink-600" style={{ "--d": "200ms" } as React.CSSProperties}>{solution.summary}</p>
+            <h1 className="enter mt-6 text-4xl font-semibold !text-white sm:text-5xl" style={{ "--d": "80ms" } as React.CSSProperties}>{solution.name}</h1>
+            <p className="enter mt-3 text-xl text-sun-300" style={{ "--d": "140ms" } as React.CSSProperties}>{solution.tagline}</p>
+            <p className="enter mt-5 max-w-2xl text-lg text-ink-300" style={{ "--d": "200ms" } as React.CSSProperties}>{solution.summary}</p>
             <div className="enter mt-8 flex flex-wrap gap-3" style={{ "--d": "260ms" } as React.CSSProperties}>
-              <ButtonLink href={`/book-demo?solution=${solution.slug}`} size="lg">Book a demo</ButtonLink>
+              <ButtonLink href={`/book-demo?solution=${solution.slug}`} size="lg" variant="sun">Book a demo</ButtonLink>
               {solution.appUrl && (
-                <ButtonLink href={solution.appUrl} size="lg" variant="outline">Sign in</ButtonLink>
+                <ButtonLink href={solution.appUrl} size="lg" variant="glass">Sign in</ButtonLink>
               )}
             </div>
           </div>
-          <div className="card enter p-6" style={{ "--d": "200ms" } as React.CSSProperties}>
+          <div className="card enter p-6 shadow-2xl shadow-black/30" style={{ "--d": "200ms" } as React.CSSProperties}>
             <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-ink-500">
               <Users className="size-4" /> Built for
             </h2>
@@ -98,7 +99,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {solution.features.map((f, i) => (
             <div key={f.title} {...reveal(i)} className="card p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink-950/5">
-              <span className="block h-1 w-10 rounded-full bg-coral-500" />
+              <span className="block h-1 w-10 rounded-full bg-gradient-to-r from-brand-500 to-sun-400" />
               <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
               <p className="mt-2 text-sm text-ink-600">{f.description}</p>
             </div>
@@ -114,7 +115,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
               <details key={f.q} className="group px-6 py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink-900">
                   {f.q}
-                  <span className="text-xl text-coral-500 transition group-open:rotate-45">+</span>
+                  <span className="text-xl text-brand-500 transition group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 text-ink-600">{f.a}</p>
               </details>

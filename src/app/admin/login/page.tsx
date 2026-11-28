@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Admin sign in", robots: { index: fal
 
 export default function LoginPage() {
   return (
-    <main className="grid min-h-screen place-items-center bg-gradient-to-b from-coral-50 to-paper-50 px-4">
+    <main className="grid min-h-screen place-items-center bg-gradient-to-b from-brand-50 to-paper-50 px-4">
       <div className="w-full max-w-sm">
         <div className="text-center"><Logo /></div>
         <div className="card mt-8 p-7 shadow-xl shadow-ink-950/5">

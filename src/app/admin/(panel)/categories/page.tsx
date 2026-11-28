@@ -23,7 +23,7 @@ export default async function AdminCategoriesPage({ searchParams }: PageProps<"/
         columns={["Name", "Icon", "URL", "Products", "Order"]}
         rows={categories.map((c) => ({
           href: `/admin/categories/${c.id}`,
-          cells: [c.name, <Icon key="i" name={c.icon} className="size-5 text-coral-500" />, `/store/category/${c.slug}`, c._count.products, c.order],
+          cells: [c.name, <Icon key="i" name={c.icon} className="size-5 text-brand-500" />, `/store/category/${c.slug}`, c._count.products, c.order],
         }))}
       />
     </>

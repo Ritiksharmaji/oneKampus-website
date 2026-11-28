@@ -59,10 +59,10 @@ export default async function LeadPage({ params }: PageProps<"/admin/leads/[id]"
           <section className="card p-5">
             <h2 className="font-semibold">{lead.name}</h2>
             <div className="mt-3 flex flex-wrap gap-4 text-sm">
-              <a href={`mailto:${lead.email}?subject=${encodeURIComponent(`Your oneKampus request ${lead.ref}`)}`} className="inline-flex items-center gap-1.5 font-semibold text-coral-700 hover:underline">
+              <a href={`mailto:${lead.email}?subject=${encodeURIComponent(`Your oneKampus request ${lead.ref}`)}`} className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline">
                 <Mail className="size-4" /> {lead.email}
               </a>
-              <a href={`tel:${lead.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 font-semibold text-coral-700 hover:underline">
+              <a href={`tel:${lead.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline">
                 <Phone className="size-4" /> {lead.phone}
               </a>
             </div>
@@ -93,7 +93,7 @@ export default async function LeadPage({ params }: PageProps<"/admin/leads/[id]"
                   {items.map((i, n) => (
                     <tr key={n}>
                       <td className="px-5 py-3">
-                        <Link href={`/store/${i.slug}`} target="_blank" className="font-semibold hover:text-coral-600">{i.name}</Link>
+                        <Link href={`/store/${i.slug}`} target="_blank" className="font-semibold hover:text-brand-600">{i.name}</Link>
                         {i.customization && <span className="block text-xs text-ink-500">Custom: {i.customization}</span>}
                       </td>
                       <td className="px-5 py-3 text-ink-600">{Object.entries(i.options).map(([k, v]) => `${k}: ${v}`).join(", ") || "—"}</td>
