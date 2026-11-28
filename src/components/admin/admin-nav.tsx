@@ -32,7 +32,7 @@ export function AdminNav({ role, siteHref }: { role: Role; siteHref: string }) {
             href={item.href}
             className={clsx(
               "flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition",
-              active ? "bg-coral-50 text-coral-700" : "text-ink-700 hover:bg-ink-50",
+              active ? "bg-brand-50 text-brand-700" : "text-ink-700 hover:bg-ink-50",
             )}
           >
             <item.icon className="size-4" /> {item.label}

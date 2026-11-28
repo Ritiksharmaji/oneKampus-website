@@ -2,9 +2,9 @@
 export function PageSkeleton() {
   return (
     <div className="animate-pulse" aria-busy="true" aria-label="Loading">
-      <div className="border-b border-ink-100 bg-gradient-to-b from-coral-50/70 to-paper-50">
+      <div className="border-b border-ink-100 bg-gradient-to-b from-brand-50/70 to-paper-50">
         <div className="container-x space-y-4 py-16">
-          <div className="h-3 w-28 rounded-full bg-coral-100" />
+          <div className="h-3 w-28 rounded-full bg-brand-100" />
           <div className="h-10 w-2/3 max-w-xl rounded-xl bg-ink-100" />
           <div className="h-5 w-1/2 max-w-md rounded-lg bg-ink-100" />
         </div>

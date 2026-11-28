@@ -27,14 +27,14 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
           <p className="truncate text-sm font-semibold text-ink-900">{user.name}</p>
           <p className="truncate text-xs text-ink-500">{user.email} · {user.role.toLowerCase()}</p>
           <form action={logout} className="mt-3">
-            <button className="text-sm font-semibold text-coral-600 hover:underline">Sign out</button>
+            <button className="text-sm font-semibold text-brand-600 hover:underline">Sign out</button>
           </form>
         </div>
       </aside>
       <div className="min-w-0">
         <div className="flex items-center justify-end gap-4 border-b border-ink-100 bg-paper-0 px-4 py-2 text-sm lg:hidden">
           <span className="truncate text-ink-600">{user.name}</span>
-          <form action={logout}><button className="font-semibold text-coral-600">Sign out</button></form>
+          <form action={logout}><button className="font-semibold text-brand-600">Sign out</button></form>
         </div>
         <main className="mx-auto max-w-6xl p-4 sm:p-8">{children}</main>
       </div>

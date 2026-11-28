@@ -27,11 +27,11 @@ export default async function ContactPage() {
         <ul className="space-y-4">
           {details.map((d) => (
             <li key={d.label} className="card flex gap-4 p-5">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-coral-50 text-coral-600"><d.icon className="size-5" /></span>
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600"><d.icon className="size-5" /></span>
               <div>
                 <p className="text-sm text-ink-500">{d.label}</p>
                 {d.href ? (
-                  <a href={d.href} className="font-semibold text-ink-950 hover:text-coral-600">{d.value}</a>
+                  <a href={d.href} className="font-semibold text-ink-950 hover:text-brand-600">{d.value}</a>
                 ) : (
                   <p className="font-semibold text-ink-950">{d.value}</p>
                 )}

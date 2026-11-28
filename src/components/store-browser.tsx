@@ -58,7 +58,7 @@ export function StoreBrowser({
         <div className="card mt-8 p-10 text-center">
           <p className="font-semibold text-ink-900">No products match “{query}”.</p>
           <p className="mt-2 text-sm text-ink-600">
-            Need something else? <Link href="/contact" className="font-semibold text-coral-600 hover:underline">Ask us</Link> — we source most school supplies on request.
+            Need something else? <Link href="/contact" className="font-semibold text-brand-600 hover:underline">Ask us</Link> — we source most school supplies on request.
           </p>
         </div>
       )}

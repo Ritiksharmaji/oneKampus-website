@@ -29,7 +29,7 @@ export default async function ServicesPage() {
             {...reveal(i)}
             className="card grid gap-6 p-6 sm:p-8 md:grid-cols-[auto_1fr_1fr] md:items-start"
           >
-            <span className="grid size-14 place-items-center rounded-2xl bg-coral-50 text-coral-600">
+            <span className="grid size-14 place-items-center rounded-2xl bg-brand-50 text-brand-600">
               <Icon name={s.icon} className="size-7" />
             </span>
             <div>

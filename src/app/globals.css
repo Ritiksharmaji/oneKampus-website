@@ -1,31 +1,42 @@
 @import "tailwindcss";
 
-/* oneKampus brand — same palette as the oneKampus platform (coral on warm paper, ink text). */
+/* oneKampus brand — midnight navy (trust), violet from the logo (brand), saffron (energy, learning). */
 @theme {
-  --color-coral-50: #fff4f1;
-  --color-coral-100: #ffe7e2;
-  --color-coral-200: #ffcfc7;
-  --color-coral-400: #ff8a79;
-  --color-coral-500: #ff6b57;
-  --color-coral-600: #e2533f;
-  --color-coral-700: #c2412e;
+  --color-brand-50: #f4f2ff;
+  --color-brand-100: #ebe7ff;
+  --color-brand-200: #d6cfff;
+  --color-brand-300: #b8acff;
+  --color-brand-400: #9584fb;
+  --color-brand-500: #7458f3;
+  --color-brand-600: #6340e3;
+  --color-brand-700: #5230c4;
+  --color-brand-800: #43289f;
+  --color-brand-900: #382480;
 
-  --color-ink-950: #0e1024;
-  --color-ink-900: #161a33;
-  --color-ink-800: #242944;
-  --color-ink-700: #363c5c;
-  --color-ink-600: #4d5375;
-  --color-ink-500: #6a7092;
-  --color-ink-400: #8d92af;
-  --color-ink-300: #b5b9ce;
-  --color-ink-200: #d8dae6;
-  --color-ink-100: #ecedf3;
-  --color-ink-50: #f5f6f9;
+  --color-sun-50: #fff8eb;
+  --color-sun-100: #ffefc9;
+  --color-sun-200: #ffdd8a;
+  --color-sun-300: #ffc84d;
+  --color-sun-400: #ffb524;
+  --color-sun-500: #f59e0b;
+  --color-sun-600: #d97b06;
+
+  --color-ink-950: #0c0a24;
+  --color-ink-900: #15133a;
+  --color-ink-800: #24224d;
+  --color-ink-700: #37355f;
+  --color-ink-600: #4f4d75;
+  --color-ink-500: #6b6a8e;
+  --color-ink-400: #8f8eac;
+  --color-ink-300: #b7b6cc;
+  --color-ink-200: #dad9e6;
+  --color-ink-100: #edecf3;
+  --color-ink-50: #f6f5fa;
 
   --color-paper-0: #ffffff;
-  --color-paper-50: #fbfaf7;
-  --color-paper-100: #f5f3ee;
-  --color-paper-200: #ece8e0;
+  --color-paper-50: #faf9fe;
+  --color-paper-100: #f3f1fb;
+  --color-paper-200: #e8e5f4;
 
   --color-mint-100: #ddf5e9;
   --color-mint-500: #1faa6f;
@@ -63,7 +74,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-coral-500);
+    outline: 2px solid var(--color-brand-500);
     outline-offset: 2px;
   }
 }
@@ -133,10 +144,34 @@
     @apply rounded-[var(--radius-card)] border border-ink-100 bg-paper-0;
   }
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.14em] text-coral-600;
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-600;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-0.5 w-5 rounded-full bg-gradient-to-r from-brand-500 to-sun-400;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-300 via-brand-200 to-sun-300 bg-clip-text text-transparent;
+  }
+  .text-gradient-dark {
+    @apply bg-gradient-to-r from-brand-600 via-brand-500 to-sun-500 bg-clip-text text-transparent;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 40%, transparent 100%);
+  }
+  .bg-midnight {
+    background:
+      radial-gradient(60rem 40rem at 85% -10%, rgb(116 88 243 / 0.45), transparent 60%),
+      radial-gradient(40rem 30rem at -10% 110%, rgb(255 181 36 / 0.18), transparent 60%),
+      radial-gradient(30rem 20rem at 40% 60%, rgb(82 48 196 / 0.25), transparent 70%),
+      var(--color-ink-950);
   }
   .input {
-    @apply w-full rounded-xl border border-ink-200 bg-paper-0 px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-coral-500 focus:ring-2 focus:ring-coral-100 focus:outline-none;
+    @apply w-full rounded-xl border border-ink-200 bg-paper-0 px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none;
   }
   .label {
     @apply mb-1.5 block text-sm font-medium text-ink-800;

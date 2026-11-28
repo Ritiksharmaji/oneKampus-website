@@ -7,7 +7,7 @@ export default function NotFound() {
     <main className="grid min-h-screen place-items-center px-4 text-center">
       <div>
         <Link href="/"><Logo /></Link>
-        <p className="mt-10 font-display text-7xl font-bold text-coral-500">404</p>
+        <p className="mt-10 font-display text-7xl font-bold text-brand-500">404</p>
         <h1 className="mt-4 text-2xl font-semibold">We couldn&apos;t find that page</h1>
         <p className="mt-2 text-ink-600">It may have moved, or the link may be mistyped.</p>
         <div className="mt-8 flex justify-center gap-3">

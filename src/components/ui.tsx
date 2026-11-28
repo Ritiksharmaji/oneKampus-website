@@ -2,10 +2,12 @@ import Link from "next/link";
 import clsx from "clsx";
 import { reveal } from "@/lib/motion";
 
-type Variant = "primary" | "dark" | "outline" | "ghost";
+type Variant = "primary" | "dark" | "outline" | "ghost" | "sun" | "glass";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-coral-500 text-white hover:bg-coral-600 active:bg-coral-700 shadow-sm shadow-coral-500/20",
+  primary: "bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 shadow-lg shadow-brand-600/25 hover:shadow-brand-600/40",
+  sun: "bg-sun-400 text-ink-950 hover:bg-sun-300 shadow-lg shadow-sun-500/25",
+  glass: "border border-white/20 bg-white/5 text-white backdrop-blur hover:border-white/40 hover:bg-white/10",
   dark: "bg-ink-950 text-white hover:bg-ink-800",
   outline: "border border-ink-200 bg-paper-0 text-ink-900 hover:border-ink-300 hover:bg-paper-100",
   ghost: "text-ink-700 hover:bg-ink-50 hover:text-ink-950",
@@ -37,7 +39,7 @@ export function SectionHeading({
   return (
     <div {...reveal()} className={clsx("max-w-2xl", center && "mx-auto text-center")}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{title}</h2>
+      <h2 className="mt-3 text-3xl font-bold sm:text-[2.6rem] sm:leading-[1.12]">{title}</h2>
       {intro && <p className="mt-4 text-lg text-ink-600">{intro}</p>}
     </div>
   );
@@ -47,23 +49,24 @@ export function PageHeader({ eyebrow, title, intro, children }: {
   eyebrow?: string; title: string; intro?: string; children?: React.ReactNode;
 }) {
   return (
-    <section className="border-b border-ink-100 bg-gradient-to-b from-coral-50/70 to-paper-50">
-      <div className="container-x py-14 sm:py-20">
-        {eyebrow && <p className="eyebrow enter">{eyebrow}</p>}
-        <h1 className="enter mt-3 max-w-3xl text-4xl font-semibold sm:text-5xl" style={{ "--d": "80ms" } as React.CSSProperties}>{title}</h1>
-        {intro && <p className="enter mt-5 max-w-2xl text-lg text-ink-600" style={{ "--d": "160ms" } as React.CSSProperties}>{intro}</p>}
+    <section className="bg-midnight relative overflow-hidden text-white">
+      <div className="bg-grid pointer-events-none absolute inset-0" />
+      <div className="container-x relative pb-16 pt-32 sm:pb-24 sm:pt-40">
+        {eyebrow && <p className="eyebrow enter !text-sun-300">{eyebrow}</p>}
+        <h1 className="enter mt-3 max-w-3xl text-4xl font-semibold !text-white sm:text-5xl" style={{ "--d": "80ms" } as React.CSSProperties}>{title}</h1>
+        {intro && <p className="enter mt-5 max-w-2xl text-lg text-ink-300" style={{ "--d": "160ms" } as React.CSSProperties}>{intro}</p>}
         {children && <div className="enter" style={{ "--d": "240ms" } as React.CSSProperties}>{children}</div>}
       </div>
     </section>
   );
 }
 
-export function Badge({ children, tone = "coral" }: { children: React.ReactNode; tone?: "coral" | "ink" | "mint" | "amber" }) {
+export function Badge({ children, tone = "brand" }: { children: React.ReactNode; tone?: "brand" | "ink" | "mint" | "amber" }) {
   return (
     <span
       className={clsx(
         "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold",
-        tone === "coral" && "bg-coral-100 text-coral-700",
+        tone === "brand" && "bg-brand-100 text-brand-700",
         tone === "ink" && "bg-ink-100 text-ink-700",
         tone === "mint" && "bg-mint-100 text-mint-700",
         tone === "amber" && "bg-amber-100 text-amber-700",

@@ -16,8 +16,8 @@ export function AdminHeader({
   );
 }
 
-const statusTone: Record<LeadStatus, "coral" | "ink" | "mint" | "amber"> = {
-  NEW: "coral", CONTACTED: "amber", QUOTED: "amber", WON: "mint", LOST: "ink", CLOSED: "ink",
+const statusTone: Record<LeadStatus, "brand" | "ink" | "mint" | "amber"> = {
+  NEW: "brand", CONTACTED: "amber", QUOTED: "amber", WON: "mint", LOST: "ink", CLOSED: "ink",
 };
 
 export function StatusBadge({ status }: { status: LeadStatus }) {
@@ -69,7 +69,7 @@ export function AText({
 export function ACheck({ label, name, defaultChecked }: { label: string; name: string; defaultChecked?: boolean }) {
   return (
     <label className="flex items-center gap-2.5 text-sm font-medium text-ink-800">
-      <input type="checkbox" name={name} defaultChecked={defaultChecked} className="size-4 accent-coral-500" />
+      <input type="checkbox" name={name} defaultChecked={defaultChecked} className="size-4 accent-brand-500" />
       {label}
     </label>
   );

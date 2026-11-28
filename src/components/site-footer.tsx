@@ -7,7 +7,8 @@ export async function SiteFooter() {
   const [settings, solutions, categories] = await Promise.all([getSettings(), getSolutions(), getCategories()]);
 
   return (
-    <footer className="mt-24 bg-ink-950 text-ink-300">
+    <footer className="relative mt-24 overflow-hidden bg-ink-950 text-ink-300">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/60 to-transparent" />
       <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo light />
@@ -15,9 +16,9 @@ export async function SiteFooter() {
             Software and supplies for schools, colleges and coaching institutes — from admissions to annual day.
           </p>
           <ul className="mt-6 space-y-2.5 text-sm">
-            <li className="flex gap-2.5"><Mail className="size-4 shrink-0 text-coral-400" /><a href={`mailto:${settings.email}`} className="hover:text-white">{settings.email}</a></li>
-            <li className="flex gap-2.5"><Phone className="size-4 shrink-0 text-coral-400" /><a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="hover:text-white">{settings.phone}</a></li>
-            <li className="flex gap-2.5"><MapPin className="size-4 shrink-0 text-coral-400" />{settings.address}</li>
+            <li className="flex gap-2.5"><Mail className="size-4 shrink-0 text-sun-300" /><a href={`mailto:${settings.email}`} className="hover:text-white">{settings.email}</a></li>
+            <li className="flex gap-2.5"><Phone className="size-4 shrink-0 text-sun-300" /><a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="hover:text-white">{settings.phone}</a></li>
+            <li className="flex gap-2.5"><MapPin className="size-4 shrink-0 text-sun-300" />{settings.address}</li>
           </ul>
         </div>
 

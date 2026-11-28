@@ -95,14 +95,14 @@ export default async function LeadsPage({ searchParams }: PageProps<"/admin/lead
             {leads.map((l) => (
               <tr key={l.id} className="hover:bg-paper-50">
                 <td className="px-4 py-3 font-mono text-xs">
-                  <Link href={`/admin/leads/${l.id}`} className="font-semibold text-coral-700 hover:underline">{l.ref}</Link>
+                  <Link href={`/admin/leads/${l.id}`} className="font-semibold text-brand-700 hover:underline">{l.ref}</Link>
                 </td>
                 <td className="px-4 py-3">
                   {TYPE_LABEL[l.type]}
                   {l.solution && <span className="block text-xs text-ink-500">{l.solution.name}</span>}
                 </td>
                 <td className="px-4 py-3">
-                  <Link href={`/admin/leads/${l.id}`} className="font-semibold text-ink-950 hover:text-coral-600">{l.institution ?? l.name}</Link>
+                  <Link href={`/admin/leads/${l.id}`} className="font-semibold text-ink-950 hover:text-brand-600">{l.institution ?? l.name}</Link>
                   <span className="block text-xs text-ink-500">{l.name} · {l.phone}</span>
                 </td>
                 <td className="px-4 py-3"><StatusBadge status={l.status} /></td>

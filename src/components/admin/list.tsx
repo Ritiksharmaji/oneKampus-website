@@ -37,7 +37,7 @@ export function AdminTable({
             <tr key={r.href} className="hover:bg-paper-50">
               {r.cells.map((cell, i) => (
                 <td key={i} className="px-4 py-3">
-                  {i === 0 ? <Link href={r.href} className="font-semibold text-ink-950 hover:text-coral-600">{cell}</Link> : cell}
+                  {i === 0 ? <Link href={r.href} className="font-semibold text-ink-950 hover:text-brand-600">{cell}</Link> : cell}
                 </td>
               ))}
             </tr>

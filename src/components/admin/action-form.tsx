@@ -21,7 +21,7 @@ export function ActionForm({
   return (
     <form key={resetKey} action={formAction} className={className} encType={encType}>
       {state?.error && (
-        <p role="alert" className="mb-4 rounded-xl bg-coral-50 px-4 py-3 text-sm font-medium text-coral-700">{state.error}</p>
+        <p role="alert" className="mb-4 rounded-xl bg-brand-50 px-4 py-3 text-sm font-medium text-brand-700">{state.error}</p>
       )}
       {state?.ok && (
         <p role="status" className="mb-4 rounded-xl bg-mint-100 px-4 py-3 text-sm font-medium text-mint-700">{state.ok}</p>
@@ -51,7 +51,7 @@ export function ConfirmSubmit({ children, message }: { children: React.ReactNode
       type="submit"
       disabled={pending}
       onClick={(e) => { if (!confirm(message)) e.preventDefault(); }}
-      className="text-sm font-semibold text-coral-700 hover:underline disabled:opacity-50"
+      className="text-sm font-semibold text-brand-700 hover:underline disabled:opacity-50"
     >
       {children}
     </button>
