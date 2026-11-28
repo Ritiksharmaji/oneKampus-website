@@ -38,12 +38,12 @@ export function QuoteView() {
       <div className="card divide-y divide-ink-100">
         <div className="flex items-center justify-between px-5 py-4">
           <h2 className="font-semibold">{items.length} item{items.length > 1 && "s"}</h2>
-          <Link href="/store" className="text-sm font-semibold text-coral-600 hover:underline">+ Add more</Link>
+          <Link href="/store" className="text-sm font-semibold text-brand-600 hover:underline">+ Add more</Link>
         </div>
         {items.map((item, i) => (
           <div key={`${item.productId}-${i}`} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center">
             <div className="flex-1">
-              <Link href={`/store/${item.slug}`} className="font-semibold text-ink-950 hover:text-coral-600">{item.name}</Link>
+              <Link href={`/store/${item.slug}`} className="font-semibold text-ink-950 hover:text-brand-600">{item.name}</Link>
               <p className="text-sm text-ink-500">
                 {Object.entries(item.options).map(([k, v]) => `${k}: ${v}`).join(" · ") || "Standard"}
               </p>
@@ -63,7 +63,7 @@ export function QuoteView() {
               <button
                 type="button"
                 onClick={() => remove(i)}
-                className="grid size-9 place-items-center rounded-full text-ink-400 hover:bg-coral-50 hover:text-coral-600"
+                className="grid size-9 place-items-center rounded-full text-ink-400 hover:bg-brand-50 hover:text-brand-600"
                 aria-label={`Remove ${item.name}`}
               >
                 <Trash2 className="size-4" />

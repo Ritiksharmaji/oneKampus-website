@@ -30,7 +30,7 @@ export default async function BookDemoPage() {
             { icon: CalendarCheck, title: "No obligation", text: "Get pricing and a setup plan. Decide in your own time." },
           ].map((b) => (
             <li key={b.title} className="flex gap-4">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-coral-50 text-coral-600"><b.icon className="size-5" /></span>
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600"><b.icon className="size-5" /></span>
               <div>
                 <h2 className="font-semibold">{b.title}</h2>
                 <p className="mt-1 text-sm text-ink-600">{b.text}</p>

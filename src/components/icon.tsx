@@ -24,7 +24,7 @@ export function SolutionIcon({ icon, size = 48 }: { icon: string; size?: number 
   }
   return (
     <span
-      className="inline-grid place-items-center rounded-[22%] bg-ink-950 text-coral-500"
+      className="inline-grid place-items-center rounded-[22%] bg-ink-950 text-brand-500"
       style={{ width: size, height: size }}
     >
       <Icon name={icon} className="size-1/2" />

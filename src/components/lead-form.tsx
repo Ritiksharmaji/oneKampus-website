@@ -75,9 +75,9 @@ export function Field({
         autoComplete={autoComplete}
         aria-invalid={!!error}
         aria-describedby={error ? `${name}-error` : undefined}
-        className={clsx("input", error && "border-coral-500")}
+        className={clsx("input", error && "border-brand-500")}
       />
-      {error && <p id={`${name}-error`} className="mt-1 text-xs text-coral-700">{error}</p>}
+      {error && <p id={`${name}-error`} className="mt-1 text-xs text-brand-700">{error}</p>}
     </div>
   );
 }
@@ -98,9 +98,9 @@ export function TextArea({
         placeholder={placeholder}
         defaultValue={defaultValue}
         aria-invalid={!!error}
-        className={clsx("input", error && "border-coral-500")}
+        className={clsx("input", error && "border-brand-500")}
       />
-      {error && <p className="mt-1 text-xs text-coral-700">{error}</p>}
+      {error && <p className="mt-1 text-xs text-brand-700">{error}</p>}
     </div>
   );
 }
@@ -143,7 +143,7 @@ function SendButton({ sending, children }: { sending: boolean; children: React.R
 
 export function FormError({ message }: { message?: string }) {
   if (!message) return null;
-  return <p role="alert" className="rounded-xl bg-coral-50 px-4 py-3 text-sm font-medium text-coral-700">{message}</p>;
+  return <p role="alert" className="rounded-xl bg-brand-50 px-4 py-3 text-sm font-medium text-brand-700">{message}</p>;
 }
 
 export function SuccessPanel({ title, refNo, children }: { title: string; refNo: string; children?: React.ReactNode }) {

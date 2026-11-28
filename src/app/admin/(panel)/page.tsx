@@ -46,7 +46,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
-          <Link key={s.label} href={s.href} className="card p-5 transition hover:border-coral-200">
+          <Link key={s.label} href={s.href} className="card p-5 transition hover:border-brand-200">
             <p className="font-display text-3xl font-bold text-ink-950">{s.value}</p>
             <p className="mt-1 text-sm text-ink-600">{s.label}</p>
           </Link>
@@ -62,7 +62,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
                 const n = byType.find((b) => b.type === t)?._count ?? 0;
                 return (
                   <li key={t}>
-                    <Link href={`/admin/leads?type=${t}`} className="flex items-center justify-between text-sm hover:text-coral-600">
+                    <Link href={`/admin/leads?type=${t}`} className="flex items-center justify-between text-sm hover:text-brand-600">
                       <span>{TYPE_LABEL[t]}</span>
                       <span className="font-semibold">{n}</span>
                     </Link>
@@ -74,7 +74,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
           <section className="card overflow-hidden">
             <div className="flex items-center justify-between px-5 py-4">
               <h2 className="font-semibold">Latest leads</h2>
-              <Link href="/admin/leads" className="inline-flex items-center gap-1 text-sm font-semibold text-coral-600">
+              <Link href="/admin/leads" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600">
                 All leads <ArrowRight className="size-4" />
               </Link>
             </div>

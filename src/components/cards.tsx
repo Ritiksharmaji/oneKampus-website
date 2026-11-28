@@ -10,7 +10,7 @@ export function SolutionCard({ solution }: { solution: Solution }) {
   return (
     <Link
       href={`/solutions/${solution.slug}`}
-      className="card group flex h-full flex-col p-6 transition duration-300 hover:-translate-y-1 hover:border-coral-200 hover:shadow-xl hover:shadow-ink-950/5"
+      className="card group flex h-full flex-col p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-ink-950/5"
     >
       <span className="inline-block transition duration-300 group-hover:scale-105"><SolutionIcon icon={solution.icon} size={52} /></span>
       <h3 className="mt-5 text-xl font-semibold">{solution.name}</h3>
@@ -23,7 +23,7 @@ export function SolutionCard({ solution }: { solution: Solution }) {
           </li>
         ))}
       </ul>
-      <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-coral-600">
+      <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-brand-600">
         Explore {solution.name.replace("oneKampus ", "")}
         <ArrowRight className="size-4 transition group-hover:translate-x-1" />
       </span>
@@ -31,7 +31,7 @@ export function SolutionCard({ solution }: { solution: Solution }) {
   );
 }
 
-const tileTones = ["bg-coral-50 text-coral-600", "bg-mint-100 text-mint-700", "bg-amber-100 text-amber-700", "bg-ink-100 text-ink-700"];
+const tileTones = ["bg-brand-50 text-brand-600", "bg-mint-100 text-mint-700", "bg-amber-100 text-amber-700", "bg-ink-100 text-ink-700"];
 
 /** Product photo, or a branded tile with the category icon when no photo was uploaded yet. */
 export function ProductVisual({ product, className = "" }: { product: StoreProduct; className?: string }) {
@@ -52,7 +52,7 @@ export function ProductCard({ product }: { product: StoreProduct }) {
   return (
     <Link
       href={`/store/${product.slug}`}
-      className="card group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-coral-200 hover:shadow-xl hover:shadow-ink-950/5"
+      className="card group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-ink-950/5"
     >
       <div className="overflow-hidden">
         <ProductVisual product={product} className="transition duration-700 ease-out group-hover:scale-105" />

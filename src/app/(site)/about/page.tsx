@@ -46,7 +46,7 @@ export default async function AboutPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           {values.map((v, i) => (
             <div key={v.title} {...reveal(i)} className="card p-6">
-              <v.icon className="size-6 text-coral-500" />
+              <v.icon className="size-6 text-brand-500" />
               <h3 className="mt-4 font-semibold">{v.title}</h3>
               <p className="mt-2 text-sm text-ink-600">{v.text}</p>
             </div>

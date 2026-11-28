@@ -52,7 +52,7 @@ export function AddToQuote({ product }: Props) {
                   aria-checked={selected}
                   onClick={() => { setOptions((prev) => ({ ...prev, [o.name]: v })); setAdded(false); }}
                   className={`min-w-11 rounded-lg border px-3 py-1.5 text-sm font-medium transition ${
-                    selected ? "border-coral-500 bg-coral-50 text-coral-700" : "border-ink-200 text-ink-700 hover:border-ink-300"
+                    selected ? "border-brand-500 bg-brand-50 text-brand-700" : "border-ink-200 text-ink-700 hover:border-ink-300"
                   }`}
                 >
                   {v}
@@ -84,7 +84,7 @@ export function AddToQuote({ product }: Props) {
             <Plus className="size-4" />
           </button>
         </div>
-        <p className={`mt-1.5 text-xs ${tooFew ? "text-coral-700" : "text-ink-500"}`}>
+        <p className={`mt-1.5 text-xs ${tooFew ? "text-brand-700" : "text-ink-500"}`}>
           Minimum order {product.moq.toLocaleString("en-IN")} {product.unit}s.
         </p>
       </div>

@@ -25,17 +25,22 @@ export function SiteHeader() {
   const count = ready ? items.length : 0;
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  // Every page opens with a dark hero except a store product page. Over the hero the header is
+  // transparent with light text; once you scroll it turns solid.
+  const lightTop = /^\/store\/(?!category\/)[^/]+$/.test(pathname);
+  const dark = !lightTop && !scrolled && !open;
 
   return (
+    <>
     <header
       className={clsx(
-        "sticky top-0 z-40 border-b backdrop-blur transition-[background-color,box-shadow,border-color] duration-300",
-        scrolled ? "border-ink-100 bg-paper-50/90 shadow-[0_8px_30px_-12px_rgba(14,16,36,0.15)]" : "border-transparent bg-paper-50/60",
+        "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,box-shadow,border-color] duration-300",
+        dark ? "border-white/10 bg-transparent" : "border-ink-100 bg-paper-50/90 shadow-[0_8px_30px_-12px_rgba(12,10,36,0.15)] backdrop-blur-md",
       )}
     >
       <div className="container-x flex h-16 items-center gap-6">
         <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
-          <Logo />
+          <Logo light={dark} />
         </Link>
 
         <nav className="hidden flex-1 items-center gap-1 lg:flex" aria-label="Main">
@@ -45,7 +50,9 @@ export function SiteHeader() {
               href={item.href}
               className={clsx(
                 "rounded-full px-3.5 py-2 text-sm font-medium transition",
-                isActive(item.href) ? "bg-ink-950 text-white" : "text-ink-700 hover:bg-ink-50 hover:text-ink-950",
+                dark
+                  ? isActive(item.href) ? "bg-white/15 text-white" : "text-ink-200 hover:bg-white/10 hover:text-white"
+                  : isActive(item.href) ? "bg-ink-950 text-white" : "text-ink-700 hover:bg-ink-50 hover:text-ink-950",
               )}
             >
               {item.label}
@@ -56,22 +63,22 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-2">
           <Link
             href="/quote"
-            className="relative inline-grid size-10 place-items-center rounded-full text-ink-800 hover:bg-ink-50"
+            className={clsx("relative inline-grid size-10 place-items-center rounded-full", dark ? "text-white hover:bg-white/10" : "text-ink-800 hover:bg-ink-50")}
             aria-label={`Quote basket, ${count} item${count === 1 ? "" : "s"}`}
           >
             <ShoppingBag className="size-5" />
             {count > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full bg-coral-500 px-1 text-[11px] font-bold text-white">
+              <span className="absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full bg-brand-500 px-1 text-[11px] font-bold text-white">
                 {count}
               </span>
             )}
           </Link>
           <span className="hidden sm:block">
-            <Link href="/book-demo" className={buttonClass("primary", "sm")}>Book a demo</Link>
+            <Link href="/book-demo" className={buttonClass(dark ? "sun" : "primary", "sm")}>Book a demo</Link>
           </span>
           <button
             type="button"
-            className="inline-grid size-10 place-items-center rounded-full text-ink-800 hover:bg-ink-50 lg:hidden"
+            className={clsx("inline-grid size-10 place-items-center rounded-full lg:hidden", dark ? "text-white hover:bg-white/10" : "text-ink-800 hover:bg-ink-50")}
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
@@ -91,7 +98,7 @@ export function SiteHeader() {
                 onClick={() => setOpen(false)}
                 className={clsx(
                   "rounded-xl px-3 py-3 text-base font-medium",
-                  isActive(item.href) ? "bg-coral-50 text-coral-700" : "text-ink-800",
+                  isActive(item.href) ? "bg-brand-50 text-brand-700" : "text-ink-800",
                 )}
               >
                 {item.label}
@@ -104,5 +111,7 @@ export function SiteHeader() {
         </nav>
       )}
     </header>
+    {lightTop && <div className="h-16" aria-hidden />}
+    </>
   );
 }

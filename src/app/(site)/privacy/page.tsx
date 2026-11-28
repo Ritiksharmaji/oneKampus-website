@@ -34,7 +34,7 @@ export default async function PrivacyPage() {
         <h2>Your choices</h2>
         <p>
           To see, correct or delete the details we hold about you, write to{" "}
-          <a href={`mailto:${settings.email}`} className="font-semibold text-coral-600">{settings.email}</a>.
+          <a href={`mailto:${settings.email}`} className="font-semibold text-brand-600">{settings.email}</a>.
         </p>
       </article>
     </>
