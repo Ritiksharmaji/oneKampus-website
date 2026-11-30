@@ -11,8 +11,8 @@ export default async function PrivacyPage() {
   const settings = await getSettings();
   return (
     <>
-      <PageHeader title="Privacy policy" />
-      <article className="container-x mt-12 max-w-3xl space-y-6 text-ink-700 [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-semibold">
+      <PageHeader eyebrow="Legal" title="Privacy policy" highlight="Privacy" intro="What we collect when you use this website, and how we use it." />
+      <article className="container-x my-14 max-w-3xl space-y-6 rounded-[1.5rem] border border-ink-100 bg-paper-0 p-7 text-ink-700 shadow-xl shadow-ink-950/5 sm:my-20 sm:p-12 [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink-950">
         <p>
           This policy explains what {settings.companyName} collects when you use this website and how we use it.
         </p>

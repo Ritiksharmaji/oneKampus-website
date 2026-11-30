@@ -10,7 +10,7 @@ export function PartnerForm() {
   return (
     <form
       onSubmit={(e) => { e.preventDefault(); submit(e.currentTarget); }}
-      className="card relative space-y-4 p-6 sm:p-8"
+      className="card relative space-y-4 p-6 shadow-xl shadow-ink-950/5 sm:p-8"
       noValidate
     >
       <ContactFields errors={fieldErrors} />

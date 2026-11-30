@@ -4,7 +4,7 @@ import {
   getCategories, getFeaturedProducts, getServices, getSettings, getSolutions, getTestimonials,
   type StoreProduct,
 } from "@/lib/content";
-import { ProductCard } from "@/components/cards";
+import { ProductCard, SolutionCard } from "@/components/cards";
 import { CtaBand } from "@/components/cta-band";
 import { Icon, SolutionIcon } from "@/components/icon";
 import { ButtonLink, SectionHeading } from "@/components/ui";
@@ -137,28 +137,7 @@ export default async function HomePage() {
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {solutions.map((s, i) => (
-              <div key={s.id} {...reveal(i)}>
-                <Link
-                  href={`/solutions/${s.slug}`}
-                  className="group flex h-full flex-col rounded-[var(--radius-card)] border border-white/10 bg-white/[0.05] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-brand-400/60 hover:bg-white/[0.09]"
-                >
-                  <div className="flex items-center gap-4">
-                    <span className="shrink-0 rounded-[22%] ring-1 ring-white/15 transition group-hover:scale-105"><SolutionIcon icon={s.icon} size={48} /></span>
-                    <div>
-                      <h3 className="text-lg font-semibold !text-white">{s.name}</h3>
-                      <p className="text-sm text-ink-300">{s.tagline}</p>
-                    </div>
-                  </div>
-                  <ul className="mt-5 space-y-2 border-t border-white/10 pt-5 text-sm text-ink-200">
-                    {s.highlights.map((h) => (
-                      <li key={h} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-sun-300" />{h}</li>
-                    ))}
-                  </ul>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-300 group-hover:text-sun-300">
-                    Explore {s.name.replace("oneKampus ", "")} <ArrowRight className="size-4 transition group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </div>
+              <div key={s.id} {...reveal(i)}><SolutionCard solution={s} dark /></div>
             ))}
           </div>
         </div>

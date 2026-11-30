@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { HeartHandshake, Layers, ShieldCheck, Sparkles } from "lucide-react";
+import { Boxes, GraduationCap, HeartHandshake, Laptop, Layers, ShieldCheck, Sparkles, Wrench } from "lucide-react";
 import { getSettings } from "@/lib/content";
 import { CtaBand } from "@/components/cta-band";
-import { PageHeader, SectionHeading } from "@/components/ui";
+import { PageHeader, Panel, SectionHeading } from "@/components/ui";
 import { reveal } from "@/lib/motion";
 
 export const metadata: Metadata = {
@@ -25,34 +25,55 @@ export default async function AboutPage() {
       <PageHeader
         eyebrow="About us"
         title="Built for the people who run institutes"
+        highlight="run institutes"
         intro={`${settings.companyName} started with a simple idea: a school shouldn't need a different vendor for every problem. Today we build the software that runs institutes and supply the things students use every day.`}
       />
 
-      <section className="container-x mt-16 grid gap-12 lg:grid-cols-2">
-        <div>
-          <SectionHeading eyebrow="Our mission" title="Make running an institute easier, end to end" />
-          <div className="mt-6 space-y-4 text-lg text-ink-600">
-            <p>
-              Principals and administrators spend too much time on spreadsheets, follow-ups and chasing suppliers.
-              We bring admissions, fees, attendance, online learning, exams and hiring into one platform — and
-              take care of the physical supplies as well.
-            </p>
-            <p>
-              Whether you are a single coaching centre or a group of schools, we start with what you need today
-              and grow with you.
-            </p>
+      <Panel>
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <SectionHeading eyebrow="Our mission" title="Make running an institute easier, end to end" highlight="end to end" />
+            <div {...reveal(1)} className="mt-6 space-y-4 text-lg text-ink-600">
+              <p>
+                Principals and administrators spend too much time on spreadsheets, follow-ups and chasing suppliers.
+                We bring admissions, fees, attendance, online learning, exams and hiring into one platform — and
+                take care of the physical supplies as well.
+              </p>
+              <p>
+                Whether you are a single coaching centre or a group of schools, we start with what you need today
+                and grow with you.
+              </p>
+            </div>
+          </div>
+          <div {...reveal(1, "scale")} className="grid gap-4 sm:grid-cols-2">
+            {[
+              { icon: Laptop, title: "Software", text: "Manage, Learn, Assess, Hire, App and Sites" },
+              { icon: Boxes, title: "Kampus Store", text: "Notebooks, uniforms, stationery and ID cards" },
+              { icon: Wrench, title: "Services", text: "Setup, data migration, training and printing" },
+              { icon: GraduationCap, title: "Every institute", text: "Schools, colleges and coaching centres" },
+            ].map((b, i) => (
+              <div key={b.title} className={`card p-6 shadow-xl shadow-ink-950/5 ${i % 2 ? "sm:translate-y-6" : ""}`}>
+                <span className="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/30"><b.icon className="size-5" /></span>
+                <h3 className="mt-4 text-lg font-semibold">{b.title}</h3>
+                <p className="mt-1.5 text-sm text-ink-600">{b.text}</p>
+              </div>
+            ))}
           </div>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+      </Panel>
+
+      <Panel dark>
+        <SectionHeading dark eyebrow="What we stand for" title="Four promises to every institute" highlight="every institute" />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v, i) => (
-            <div key={v.title} {...reveal(i)} className="card p-6">
-              <v.icon className="size-6 text-brand-500" />
-              <h3 className="mt-4 font-semibold">{v.title}</h3>
-              <p className="mt-2 text-sm text-ink-600">{v.text}</p>
+            <div key={v.title} {...reveal(i)} className="rounded-[var(--radius-card)] border border-white/10 bg-white/[0.05] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-sun-300/50">
+              <span className="grid size-12 place-items-center rounded-2xl bg-sun-400 text-ink-950 shadow-lg shadow-sun-500/20"><v.icon className="size-5" /></span>
+              <h3 className="mt-5 text-lg font-semibold !text-white">{v.title}</h3>
+              <p className="mt-2 text-sm text-ink-300">{v.text}</p>
             </div>
           ))}
         </div>
-      </section>
+      </Panel>
 
       <CtaBand title="Let's work together" />
     </>
