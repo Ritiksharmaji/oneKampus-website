@@ -34,13 +34,36 @@ export function ButtonLink({
 }
 
 export function SectionHeading({
-  eyebrow, title, intro, center,
-}: { eyebrow?: string; title: string; intro?: string; center?: boolean }) {
+  eyebrow, title, highlight, intro, center, dark, action,
+}: {
+  eyebrow?: string; title: string; highlight?: string; intro?: string; center?: boolean; dark?: boolean;
+  action?: { href: string; label: string };
+}) {
+  // `highlight` is a word or phrase inside `title` that gets the saffron marker.
+  const at = highlight ? title.indexOf(highlight) : -1;
+  const heading = at < 0 ? title : (
+    <>
+      {title.slice(0, at)}
+      <span className={dark ? "text-sun-300" : "relative z-0 whitespace-nowrap"}>
+        {!dark && <span aria-hidden className="absolute inset-x-[-0.12em] bottom-[0.08em] -z-10 h-[0.38em] rounded-sm bg-sun-300/80" />}
+        {highlight}
+      </span>
+      {title.slice(at + highlight!.length)}
+    </>
+  );
   return (
-    <div {...reveal()} className={clsx("max-w-2xl", center && "mx-auto text-center")}>
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="mt-3 text-3xl font-bold sm:text-[2.6rem] sm:leading-[1.12]">{title}</h2>
-      {intro && <p className="mt-4 text-lg text-ink-600">{intro}</p>}
+    <div {...reveal()} className={clsx("flex flex-col gap-6", center ? "items-center text-center" : "sm:flex-row sm:items-end sm:justify-between")}>
+      <div className={clsx("max-w-2xl", center && "mx-auto")}>
+        {eyebrow && <p className={clsx("eyebrow", dark && "!text-sun-300")}>{eyebrow}</p>}
+        <h2 className={clsx("mt-3 text-3xl font-bold sm:text-[2.6rem] sm:leading-[1.12]", dark && "!text-white")}>{heading}</h2>
+        {intro && <p className={clsx("mt-4 text-lg", dark ? "text-ink-300" : "text-ink-600")}>{intro}</p>}
+      </div>
+      {action && (
+        <ButtonLink href={action.href} variant={dark ? "glass" : "outline"} className="shrink-0 self-start sm:self-end">
+          {action.label}
+          <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </ButtonLink>
+      )}
     </div>
   );
 }

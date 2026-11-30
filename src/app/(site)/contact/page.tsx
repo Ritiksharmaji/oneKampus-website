@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { realAddress } from "@/lib/site";
 import { Suspense } from "react";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { getSettings } from "@/lib/content";
@@ -16,7 +17,7 @@ export default async function ContactPage() {
   const details = [
     { icon: Mail, label: "Email", value: s.email, href: `mailto:${s.email}` },
     { icon: Phone, label: "Phone", value: s.phone, href: `tel:${s.phone.replace(/\s/g, "")}` },
-    { icon: MapPin, label: "Office", value: s.address },
+    ...(realAddress(s.address) ? [{ icon: MapPin, label: "Office", value: s.address }] : []),
     { icon: Clock, label: "Hours", value: s.hours },
   ];
 

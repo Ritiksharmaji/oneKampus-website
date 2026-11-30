@@ -29,3 +29,8 @@ export function startingPrice(tiers: PriceTier[]) {
 export function imageSrc(url: string, width = 1200) {
   return url.includes("res.cloudinary.com/") ? url.replace("/image/upload/", `/image/upload/f_auto,q_auto,c_limit,w_${width}/`) : url;
 }
+
+/** False while the office address is still the seed placeholder ("Your office address, City, State – PIN"). */
+export function realAddress(address: string | null | undefined) {
+  return Boolean(address && !/your office address/i.test(address));
+}
