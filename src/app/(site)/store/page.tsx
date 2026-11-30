@@ -14,7 +14,7 @@ export default async function StorePage() {
   return (
     <>
       <StoreHeader />
-      <section className="container-x mt-10">
+      <section className="container-x py-14 sm:py-20">
         <StoreBrowser products={products} categories={categories} />
       </section>
     </>

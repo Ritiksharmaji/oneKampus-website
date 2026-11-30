@@ -1,31 +1,61 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Solution } from "@prisma/client";
 import { Icon, SolutionIcon } from "@/components/icon";
 import { Badge } from "@/components/ui";
 import { formatINR, imageSrc, startingPrice } from "@/lib/site";
 import type { StoreProduct } from "@/lib/content";
 
-export function SolutionCard({ solution }: { solution: Solution }) {
+export function SolutionCard({ solution, dark }: { solution: Solution; dark?: boolean }) {
+  if (dark) {
+    return (
+      <Link
+        href={`/solutions/${solution.slug}`}
+        className="group flex h-full flex-col rounded-[var(--radius-card)] border border-white/10 bg-white/[0.05] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-brand-400/60 hover:bg-white/[0.09]"
+      >
+        <div className="flex items-center gap-4">
+          <span className="shrink-0 rounded-[22%] ring-1 ring-white/15 transition group-hover:scale-105"><SolutionIcon icon={solution.icon} size={48} /></span>
+          <div>
+            <h3 className="text-lg font-semibold !text-white">{solution.name}</h3>
+            <p className="text-sm text-ink-300">{solution.tagline}</p>
+          </div>
+        </div>
+        <ul className="mt-5 space-y-2 border-t border-white/10 pt-5 text-sm text-ink-200">
+          {solution.highlights.map((h) => (
+            <li key={h} className="flex gap-2"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-sun-300" />{h}</li>
+          ))}
+        </ul>
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-300 group-hover:text-sun-300">
+          Explore {solution.name.replace("oneKampus ", "")} <ArrowRight className="size-4 transition group-hover:translate-x-1" />
+        </span>
+      </Link>
+    );
+  }
   return (
     <Link
       href={`/solutions/${solution.slug}`}
-      className="card group flex h-full flex-col p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-ink-950/5"
+      className="card group flex h-full flex-col p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-ink-950/10"
     >
-      <span className="inline-block transition duration-300 group-hover:scale-105"><SolutionIcon icon={solution.icon} size={52} /></span>
-      <h3 className="mt-5 text-xl font-semibold">{solution.name}</h3>
-      <p className="mt-1.5 text-ink-600">{solution.tagline}</p>
-      <ul className="mt-5 space-y-2 text-sm text-ink-700">
+      <div className="flex items-center gap-4">
+        <span className="shrink-0 transition duration-300 group-hover:scale-105"><SolutionIcon icon={solution.icon} size={52} /></span>
+        <div>
+          <h3 className="text-lg font-semibold">{solution.name}</h3>
+          <p className="text-sm text-ink-600">{solution.tagline}</p>
+        </div>
+      </div>
+      <ul className="mt-5 space-y-2 border-t border-ink-100 pt-5 text-sm text-ink-700">
         {solution.highlights.map((h) => (
           <li key={h} className="flex gap-2">
-            <Check className="mt-0.5 size-4 shrink-0 text-mint-500" />
+            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-500" />
             {h}
           </li>
         ))}
       </ul>
-      <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-brand-600">
+      <span className="mt-auto flex items-center justify-between pt-6 text-sm font-semibold text-ink-900">
         Explore {solution.name.replace("oneKampus ", "")}
-        <ArrowRight className="size-4 transition group-hover:translate-x-1" />
+        <span className="grid size-9 place-items-center rounded-full border border-ink-200 transition group-hover:border-brand-600 group-hover:bg-brand-600 group-hover:text-white">
+          <ArrowRight className="size-4" />
+        </span>
       </span>
     </Link>
   );

@@ -5,7 +5,7 @@ import { getSolution, getSolutions } from "@/lib/content";
 import { SolutionCard } from "@/components/cards";
 import { CtaBand } from "@/components/cta-band";
 import { SolutionIcon } from "@/components/icon";
-import { ButtonLink, SectionHeading } from "@/components/ui";
+import { ButtonLink, Panel, SectionHeading } from "@/components/ui";
 import { JsonLd } from "@/components/json-ld";
 import { siteUrl } from "@/lib/site";
 import { reveal } from "@/lib/motion";
@@ -94,23 +94,30 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         </div>
       </section>
 
-      <section className="container-x mt-20">
-        <SectionHeading eyebrow="Features" title={`What you get with ${solution.name.replace("oneKampus ", "")}`} />
+      <Panel>
+        <SectionHeading
+          eyebrow="Features"
+          title={`What you get with ${solution.name.replace("oneKampus ", "")}`}
+          highlight={solution.name.replace("oneKampus ", "")}
+          action={{ href: `/book-demo?solution=${solution.slug}`, label: "Book a demo" }}
+        />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {solution.features.map((f, i) => (
-            <div key={f.title} {...reveal(i)} className="card p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink-950/5">
-              <span className="block h-1 w-10 rounded-full bg-gradient-to-r from-brand-500 to-sun-400" />
-              <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
+            <div key={f.title} {...reveal(i)} className="card group relative overflow-hidden p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-ink-950/10">
+              <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 to-sun-400" />
+              <span className="font-display text-sm font-bold text-brand-600">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-2 text-lg font-semibold">{f.title}</h3>
               <p className="mt-2 text-sm text-ink-600">{f.description}</p>
             </div>
           ))}
         </div>
-      </section>
+      </Panel>
 
       {solution.faqs.length > 0 && (
-        <section className="container-x mt-20 max-w-3xl">
-          <SectionHeading eyebrow="FAQ" title="Questions institutes ask" />
-          <div {...reveal()} className="mt-8 divide-y divide-ink-100 rounded-[var(--radius-card)] border border-ink-100 bg-paper-0">
+        <Panel tint>
+          <div className="mx-auto max-w-3xl">
+          <SectionHeading center eyebrow="FAQ" title="Questions institutes ask" highlight="institutes ask" />
+          <div {...reveal()} className="mt-10 divide-y divide-ink-100 rounded-[var(--radius-card)] border border-ink-100 bg-paper-0 shadow-xl shadow-ink-950/5">
             {solution.faqs.map((f) => (
               <details key={f.q} className="group px-6 py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink-900">
@@ -121,18 +128,19 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
               </details>
             ))}
           </div>
-        </section>
+          </div>
+        </Panel>
       )}
 
       {others.length > 0 && (
-        <section className="container-x mt-20">
-          <SectionHeading eyebrow="Works together" title="Pairs well with" />
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <Panel dark>
+          <SectionHeading dark eyebrow="Works together" title="Pairs well with" highlight="Pairs well" action={{ href: "/solutions", label: "All software" }} />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((s, i) => (
-              <div key={s.id} {...reveal(i)}><SolutionCard solution={s} /></div>
+              <div key={s.id} {...reveal(i)}><SolutionCard solution={s} dark /></div>
             ))}
           </div>
-        </section>
+        </Panel>
       )}
 
       <CtaBand title={`Try ${solution.name} for your institute`} />
