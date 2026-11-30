@@ -6,7 +6,7 @@ export function CtaBand({
   text = "Tell us about your institute. We'll show you the software and send a quote for everything else.",
 }: { title?: string; text?: string }) {
   return (
-    <section className="container-x mt-24">
+    <section className="container-x mt-20">
       <div {...reveal(0, "scale")} className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-700 via-brand-600 to-ink-900 px-6 py-16 text-center sm:px-12 sm:py-20">
         <div className="bg-grid pointer-events-none absolute inset-0" />
         <div className="drift pointer-events-none absolute -right-20 -top-20 size-80 rounded-full bg-sun-400/30 blur-3xl" />

@@ -28,14 +28,16 @@ export function SiteHeader() {
   // Every page opens with a dark hero except a store product page. Over the hero the header is
   // transparent with light text; once you scroll it turns solid.
   const lightTop = /^\/store\/(?!category\/)[^/]+$/.test(pathname);
-  const dark = !lightTop && !scrolled && !open;
+  // The header is always dark navy (like the heroes), so it reads the same on every section.
+  const dark = true;
 
   return (
     <>
     <header
       className={clsx(
         "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,box-shadow,border-color] duration-300",
-        dark ? "border-white/10 bg-transparent" : "border-ink-100 bg-paper-50/90 shadow-[0_8px_30px_-12px_rgba(12,10,36,0.15)] backdrop-blur-md",
+        "border-white/10 backdrop-blur-md",
+        scrolled ? "bg-ink-950/95 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)]" : "bg-ink-950/70",
       )}
     >
       <div className="container-x flex h-16 items-center gap-6">
@@ -89,7 +91,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav className="border-t border-ink-100 bg-paper-50 lg:hidden" aria-label="Mobile">
+        <nav className="border-t border-white/10 bg-ink-950 lg:hidden" aria-label="Mobile">
           <div className="container-x flex flex-col py-3">
             {mainNav.map((item) => (
               <Link
@@ -98,13 +100,13 @@ export function SiteHeader() {
                 onClick={() => setOpen(false)}
                 className={clsx(
                   "rounded-xl px-3 py-3 text-base font-medium",
-                  isActive(item.href) ? "bg-brand-50 text-brand-700" : "text-ink-800",
+                  isActive(item.href) ? "bg-white/10 text-white" : "text-ink-200",
                 )}
               >
                 {item.label}
               </Link>
             ))}
-            <Link href="/book-demo" onClick={() => setOpen(false)} className={clsx(buttonClass("primary"), "mt-2")}>
+            <Link href="/book-demo" onClick={() => setOpen(false)} className={clsx(buttonClass("sun"), "mt-2")}>
               Book a demo
             </Link>
           </div>
