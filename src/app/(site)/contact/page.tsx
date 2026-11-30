@@ -3,7 +3,7 @@ import { realAddress } from "@/lib/site";
 import { Suspense } from "react";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { getSettings } from "@/lib/content";
-import { PageHeader } from "@/components/ui";
+import { InfoCard, PageHeader, Panel } from "@/components/ui";
 import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
@@ -23,27 +23,28 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Contact" title="We'd love to hear from you" intro="Questions about software, supplies or a partnership? Send us a message and we'll reply within one working day." />
-      <section className="container-x mt-10 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-        <ul className="space-y-4">
-          {details.map((d) => (
-            <li key={d.label} className="card flex gap-4 p-5">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600"><d.icon className="size-5" /></span>
-              <div>
-                <p className="text-sm text-ink-500">{d.label}</p>
-                {d.href ? (
-                  <a href={d.href} className="font-semibold text-ink-950 hover:text-brand-600">{d.value}</a>
-                ) : (
-                  <p className="font-semibold text-ink-950">{d.value}</p>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-        <Suspense fallback={<div className="card h-96 animate-pulse bg-paper-100" />}>
-          <ContactForm />
-        </Suspense>
-      </section>
+      <PageHeader
+        eyebrow="Contact"
+        title="We'd love to hear from you"
+        highlight="hear from you"
+        intro="Questions about software, supplies or a partnership? Send us a message and we'll reply within one working day."
+      />
+      <Panel>
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+          <InfoCard
+            title="Reach us directly"
+            items={details.map((d) => ({
+              icon: d.icon,
+              title: d.label,
+              text: d.href ? <a href={d.href} className="text-base font-semibold text-white hover:text-sun-300">{d.value}</a> : <span className="text-base text-white">{d.value}</span>,
+            }))}
+            footer={<p className="text-sm text-ink-300">Prefer a walkthrough? <a href="/book-demo" className="font-semibold text-sun-300 hover:underline">Book a free demo →</a></p>}
+          />
+          <Suspense fallback={<div className="card h-96 animate-pulse bg-paper-100" />}>
+            <ContactForm />
+          </Suspense>
+        </div>
+      </Panel>
     </>
   );
 }

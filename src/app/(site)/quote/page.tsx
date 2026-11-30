@@ -14,9 +14,10 @@ export default function QuotePage() {
       <PageHeader
         eyebrow="Quote basket"
         title="Request a quotation"
+        highlight="quotation"
         intro="Check quantities and options, add your details, and we'll send a quotation within one working day. No payment now."
       />
-      <section className="container-x mt-10">
+      <section className="container-x py-14 sm:py-20">
         <QuoteView />
       </section>
     </>

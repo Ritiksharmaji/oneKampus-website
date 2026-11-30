@@ -29,7 +29,7 @@ export default async function CategoryPage({ params }: PageProps<"/store/categor
   return (
     <>
       <StoreHeader title={category.name} intro={category.description} />
-      <section className="container-x mt-10">
+      <section className="container-x py-14 sm:py-20">
         <StoreBrowser products={products} categories={categories} activeCategory={slug} />
       </section>
     </>

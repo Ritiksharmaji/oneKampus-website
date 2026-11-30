@@ -27,7 +27,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="card relative space-y-4 p-6 sm:p-8" noValidate>
+    <form onSubmit={onSubmit} className="card relative space-y-4 p-6 shadow-xl shadow-ink-950/5 sm:p-8" noValidate>
       <ContactFields errors={fieldErrors} />
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
